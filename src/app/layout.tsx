@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import TerminalShell from "@/src/components/terminal/TerminalShell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Aryan Sewani / Interactive Portfolio",
-  description: "A terminal-style portfolio by Aryan Sewani.",
+  description: "A terminal-style portfolio and technical blog by Aryan Sewani.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><TerminalShell>{children}</TerminalShell></body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }

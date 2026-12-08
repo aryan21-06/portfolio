@@ -1,8 +1,17 @@
 import "server-only";
-import { cert, getApps, initializeApp, applicationDefault } from "firebase-admin/app";
+import { applicationDefault, cert, getApps, initializeApp, type App } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import fs from "node:fs";
 import path from "node:path";
+
+function readLocalCredentials(): Record<string, string> | null {
+  const localCredentialsPath = path.join(process.cwd(), "firebase-adminsdk.json");
+  if (!fs.existsSync(localCredentialsPath)) {
+    return null;
+  }
+  return JSON.parse(fs.readFileSync(localCredentialsPath, "utf8")) as Record<string, string>;
+}
 
 function getCredential() {
   const projectId = process.env.FIREBASE_PROJECT_ID;
@@ -13,16 +22,42 @@ function getCredential() {
     return cert({ projectId, clientEmail, privateKey });
   }
 
-  const localCredentialsPath = path.join(process.cwd(), "firebase-adminsdk.json");
-  if (fs.existsSync(localCredentialsPath)) {
-    const credentials = JSON.parse(fs.readFileSync(localCredentialsPath, "utf8"));
-    return cert(credentials);
+  const localCredentials = readLocalCredentials();
+  if (localCredentials) {
+    return cert(localCredentials);
   }
 
   return applicationDefault();
 }
 
+export function hasAdminCredentials(): boolean {
+  if (
+    process.env.FIREBASE_PROJECT_ID &&
+    process.env.FIREBASE_CLIENT_EMAIL &&
+    process.env.FIREBASE_PRIVATE_KEY
+  ) {
+    return true;
+  }
+
+  return fs.existsSync(path.join(process.cwd(), "firebase-adminsdk.json"));
+}
+
+export function getAdminSigningKeyMaterial(): string {
+  const envKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+  if (envKey) return envKey;
+
+  const localCredentials = readLocalCredentials();
+  return localCredentials?.private_key ?? "";
+}
+
+export function getAdminApp(): App {
+  return getApps()[0] ?? initializeApp({ credential: getCredential() });
+}
+
 export function getAdminDb() {
-  const app = getApps()[0] ?? initializeApp({ credential: getCredential() });
-  return getFirestore(app);
+  return getFirestore(getAdminApp());
+}
+
+export function getAdminAuth() {
+  return getAuth(getAdminApp());
 }

@@ -20,6 +20,7 @@ export type About = {
   interests: string[];
   currentlyWorkingOn: string;
   resumeUrl: string;
+  updatedAt?: string | null;
 };
 
 export type Skill = {
@@ -32,6 +33,8 @@ export type Skill = {
   featured: boolean;
   status: Status;
   order: number;
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type Experience = {
@@ -48,6 +51,8 @@ export type Experience = {
   tags: string[];
   status: Status;
   order: number;
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type Project = {
@@ -63,6 +68,8 @@ export type Project = {
   featured: boolean;
   status: Status;
   order: number;
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
 
 export type Blog = {
@@ -75,8 +82,10 @@ export type Blog = {
   isTech: boolean;
   readingTimeMinutes: number;
   coverImageUrl: string;
-  publishedAt: unknown;
+  publishedAt: string | null;
   status: Status;
   order: number;
   seo: { title: string; description: string };
+  createdAt?: string | null;
+  updatedAt?: string | null;
 };
