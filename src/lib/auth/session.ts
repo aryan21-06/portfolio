@@ -2,11 +2,15 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import {
+  ADMIN_SESSION_COOKIE,
+  SESSION_MAX_AGE_SECONDS,
+} from "@/src/lib/auth/constants";
+import { verifyFirebaseIdToken } from "@/src/lib/auth/firebase-id-token";
 import { signSessionToken, verifySessionToken } from "@/src/lib/auth/token";
-import { getAdminAuth, getAdminSigningKeyMaterial } from "@/src/lib/firebase/admin";
+import { getAdminSigningKeyMaterial, getFirebaseProjectId } from "@/src/lib/firebase/admin";
 
-export const ADMIN_SESSION_COOKIE = "portfolio_admin_session";
-export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 5; // 5 days
+export { ADMIN_SESSION_COOKIE, SESSION_MAX_AGE_SECONDS };
 
 export type AdminSession = {
   uid: string;
@@ -48,8 +52,7 @@ export async function createAdminSessionCookie(idToken: string): Promise<{
     );
   }
 
-  // Verify Google RS256 ID token locally (avoids requiring Firebase Auth Admin IAM role)
-  const decoded = await getAdminAuth().verifyIdToken(idToken, false);
+  const decoded = await verifyFirebaseIdToken(idToken, getFirebaseProjectId());
 
   if (!decoded.email || decoded.email.trim().toLowerCase() !== allowed) {
     throw new Error(

@@ -1,6 +1,5 @@
 import "server-only";
 import { applicationDefault, cert, getApps, initializeApp, type App } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import fs from "node:fs";
 import path from "node:path";
@@ -42,6 +41,15 @@ export function hasAdminCredentials(): boolean {
   return fs.existsSync(path.join(process.cwd(), "firebase-adminsdk.json"));
 }
 
+export function getFirebaseProjectId(): string {
+  return (
+    process.env.FIREBASE_PROJECT_ID?.trim() ||
+    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim() ||
+    readLocalCredentials()?.project_id ||
+    ""
+  );
+}
+
 export function getAdminSigningKeyMaterial(): string {
   const envKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
   if (envKey) return envKey;
@@ -56,8 +64,4 @@ export function getAdminApp(): App {
 
 export function getAdminDb() {
   return getFirestore(getAdminApp());
-}
-
-export function getAdminAuth() {
-  return getAuth(getAdminApp());
 }

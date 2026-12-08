@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { ADMIN_SESSION_COOKIE } from "@/src/lib/auth/session";
+import { ADMIN_SESSION_COOKIE } from "@/src/lib/auth/constants";
 
 function applyAdminHeaders(response: NextResponse) {
   response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");

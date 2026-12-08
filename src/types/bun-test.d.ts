@@ -10,5 +10,6 @@ declare module "bun:test" {
     toBeUndefined(): void;
     toBeTruthy(): void;
     toBeFalsy(): void;
+    toThrow(expected?: string | RegExp): void;
   };
 }

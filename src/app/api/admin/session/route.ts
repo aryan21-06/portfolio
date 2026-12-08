@@ -9,8 +9,8 @@ import {
 import {
   ADMIN_SESSION_COOKIE,
   SESSION_MAX_AGE_SECONDS,
-  createAdminSessionCookie,
-} from "@/src/lib/auth/session";
+} from "@/src/lib/auth/constants";
+import { createAdminSessionCookie } from "@/src/lib/auth/session";
 
 function isHttpsRequest(request: Request): boolean {
   const forwardedProto = request.headers.get("x-forwarded-proto");
