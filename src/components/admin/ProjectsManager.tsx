@@ -335,7 +335,7 @@ export default function ProjectsManager({
           </label>
 
           <ImageUploadField
-            label="Project Image (optional — falls back to local asset if slug matches)"
+            label="Project Image (optional)"
             value={editing.imageUrl}
             onChange={(imageUrl) =>
               setEditing((prev) => (prev ? { ...prev, imageUrl } : prev))

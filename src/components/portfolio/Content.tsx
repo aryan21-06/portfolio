@@ -3,7 +3,6 @@ import Link from "next/link";
 import CopyLinkButton from "@/src/components/portfolio/CopyLinkButton";
 import MarkdownContent from "@/src/components/portfolio/MarkdownContent";
 import { normalizeImageUrl } from "@/src/lib/media/normalize";
-import { projectMedia } from "@/src/lib/project-media";
 import type { About, Blog, Experience, Project, Skill } from "@/src/lib/types";
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -16,9 +15,7 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 function resolveProjectImage(project: Project): string {
-  const custom = normalizeImageUrl(project.imageUrl);
-  if (custom) return custom;
-  return projectMedia[project.slug] ?? "";
+  return normalizeImageUrl(project.imageUrl);
 }
 
 function safeHref(rawUrl: string): string {

@@ -17,7 +17,7 @@ describe("normalizeImageUrl", () => {
   });
 
   it("passes through local paths and valid https URLs", () => {
-    expect(normalizeImageUrl("/projects/cosmikerp.png")).toBe("/projects/cosmikerp.png");
+    expect(normalizeImageUrl("/images/sample.png")).toBe("/images/sample.png");
     expect(normalizeImageUrl("https://cdn.jsdelivr.net/gh/user/repo@media/img.png")).toBe(
       "https://cdn.jsdelivr.net/gh/user/repo@media/img.png"
     );

@@ -32,6 +32,7 @@ Read only the doc relevant to your task:
 - `docs/admin-and-media.md` — Auth session flow, admin API routes, Markdown editor, and `MediaStorageAdapter`
 - `docs/deployment.md` — CI/CD workflow (`.github/workflows/ci.yml`), Vercel env vars, `firestore.rules`, and release/rollback steps
 - `docs/decisions.md` — Architectural Decision Records (ADRs)
+- `docs/revamp-summary.md` — Complete revamp summary, test coverage, and non-technical guide for future sessions
 
 ## Agent Workflow & Release Rules
 1. **Plan & Scope:** Read the relevant `docs/*.md` file and inspect target files before editing. Check `node_modules/next/dist/docs/` before touching Next.js 16 APIs (`proxy.ts`, `revalidatePath`, Route Groups).

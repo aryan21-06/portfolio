@@ -63,7 +63,7 @@ All Firestore documents are serialized on read by `src/lib/data.ts` (converting 
 - `role`: `string`
 - `tags`: `string[]`
 - `links`: `string[]`
-- `imageUrl`: `string` (optional uploaded/external URL; falls back to `src/lib/project-media.ts`)
+- `imageUrl`: `string` (optional uploaded/external URL; leave blank to render without an image)
 - `featured`: `boolean`
 - `status`: `"published" | "draft"`
 - `order`: `number`

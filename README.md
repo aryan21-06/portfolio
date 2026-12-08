@@ -31,4 +31,4 @@ bun run build         # Production Next.js build
 
 ## Documentation
 
-Agent and architecture documentation lives in [`AGENTS.md`](./AGENTS.md) and [`docs/`](./docs/).
+Agent, architecture, and deployment documentation lives in [`AGENTS.md`](./AGENTS.md) and [`docs/`](./docs/) (including the full revamp walkthrough and future-session guide in [`docs/revamp-summary.md`](./docs/revamp-summary.md)).
