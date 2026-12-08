@@ -33,6 +33,9 @@ jobs:
       - name: Run unit tests
         run: bun test
 
+      - name: Generate Next.js route types
+        run: bunx next typegen
+
       - name: TypeScript typecheck
         run: bunx tsc --noEmit
 
